@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ThinkPad E490 → linha atual · cotação Recife/PE</title>
+<style>
+  :root{
+    --paper:#F5F2EC; --card:#FFFDF9; --ink:#12151A; --mid:#5B6067; --line:#DCD5C7;
+    --amber:#B87333; --amber-soft:#F3E3CE; --green:#1F7A5C; --green-soft:#E4F1EB;
+    --serif:ui-serif,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,system-ui,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;font-size:17px}
+  .wrap{max-width:940px;margin:0 auto;padding:26px 18px 60px}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,7.4vw,50px);line-height:1.06;letter-spacing:-.01em;margin:0 0 14px}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lede{font-size:17.5px;color:var(--mid);margin:0;max-width:60ch}
+  .rule{height:1px;background:var(--line);margin:30px 0 0}
+  section{margin-top:38px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(21px,4.6vw,27px);margin:0 0 4px;letter-spacing:-.01em}
+  .sub{font-size:14px;color:var(--mid);margin:0 0 18px}
+  .mono{font-family:var(--mono)}
+
+  /* etiqueta de patrimônio */
+  .tag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;
+       grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 18px}
+  .tag div span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--mid);margin-bottom:3px}
+  .tag div b{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.01em}
+
+  /* linhagem */
+  .line{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:6px 0 2px}
+  .step{flex:1 1 190px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+  .step .yr{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
+  .step .nm{font-family:var(--serif);font-size:19px;margin:3px 0 2px}
+  .step .ds{font-size:13px;color:var(--mid)}
+  .step.now{border-color:var(--green);background:var(--green-soft)}
+  .step.now .yr{color:var(--green)}
+
+  /* tabela comparativa */
+  .tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+       border-radius:12px;overflow:hidden;font-size:14.5px}
+  .tbl th,.tbl td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  .tbl thead th{background:#EFE9DD;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+       font-family:var(--mono);font-weight:600;color:#3B3F45}
+  .tbl tbody th{font-weight:600;font-size:13px;color:var(--mid);white-space:nowrap;width:118px}
+  .tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+  .tbl td.g7{background:#FBF7EF}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+
+  /* ofertas */
+  .offers{display:grid;gap:12px}
+  .offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;
+         display:grid;gap:10px}
+  .offer.best{border:1.5px solid var(--green);box-shadow:0 2px 0 var(--green-soft)}
+  .offer .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .offer h3{font-size:16.5px;margin:0;font-weight:650;letter-spacing:-.005em}
+  .offer .cfg{font-size:13.5px;color:var(--mid);margin:1px 0 0}
+  .badge{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+         padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .badge.best{background:var(--green);color:#fff}
+  .badge.warn{background:var(--amber-soft);color:#7A4B12}
+  .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .price .pix{font-family:var(--serif);font-size:27px;font-weight:600;letter-spacing:-.02em}
+  .price .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mid)}
+  .meta b{color:var(--ink);font-weight:600}
+  .go{display:inline-block;font-size:13.5px;font-weight:600;text-decoration:none;color:#fff;background:var(--ink);
+      padding:9px 14px;border-radius:9px;justify-self:start}
+  .go.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .note{font-size:12.5px;color:var(--mid);margin:0}
+
+  /* leitura */
+  .read{background:var(--ink);color:#F2EFE8;border-radius:14px;padding:22px 20px}
+  .read h2{color:#fff;margin-bottom:8px}
+  .read p{margin:0 0 12px;font-size:15.5px;color:#DDD8CC}
+  .read p:last-child{margin-bottom:0}
+  .read b{color:#fff}
+  .read .hl{color:#F0B36A;font-weight:600}
+
+  footer{margin-top:32px;font-size:12.5px;color:var(--mid);border-top:1px solid var(--line);padding-top:16px}
+  footer ul{margin:8px 0 0;padding-left:18px}
+  footer li{margin-bottom:5px}
+
+  @media (max-width:560px){
+    body{font-size:16.5px}
+    .tbl{font-size:13.5px}
+    .tbl th,.tbl td{padding:9px 10px}
+    .tbl tbody th{width:96px;white-space:normal}
+    .price .pix{font-size:24px}
+  }
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff;color:#000}
+    .go{display:none}
+    .read{background:#fff;color:#000;border:1px solid #000}
+    .read h2,.read p,.read b,.read .hl{color:#000}
+    .step,.offer,.tag,.tbl{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Cotação · 30/12/2026 · entrega Recife/PE</p>
+  <h1>Seu ThinkPad E490 tem <em>sucessor direto</em> — e ele custa menos que o E490 novo em 2019.</h1>
+  <p class="lede">Identifiquei o equivalente na linha atual da Lenovo, comparei as duas gerações que ainda se compram e cotei com frete para o Recife. Preços lidos hoje nas páginas oficiais.</p>
+  <div class="rule"></div>
+
+  <section>
+    <h2>O equipamento da etiqueta</h2>
+    <p class="sub">ThinkPad E490 — 14 polegadas, entrada corporativa, fabricado no Brasil</p>
+    <div class="tag">
+      <div><span>Modelo (MTM)</span><b>20N9-S2S00</b></div>
+      <div><span>Série / número</span><b>PED4SJNS</b></div>
+      <div><span>Fabricação</span><b>26/07/2019</b></div>
+      <div><span>Homologação</span><b>ANATEL 03595-16-04076</b></div>
+    </div>
+    <p class="note" style="margin-top:10px">Pela etiqueta não dá para saber a configuração exata (o E490 saiu com Core i3/i5/i7 de 8ª geração ou Ryzen, tela HD ou Full HD). Na comparação abaixo uso a configuração de entrada da época.</p>
+  </section>
+
+  <section>
+    <h2>A linhagem em três passos</h2>
+    <p class="sub">A Lenovo renomeou a família em 2020: o E490 virou E14 Geração 1 — hoje está na Geração 8.</p>
+    <div class="line">
+      <div class="step">
+        <div class="yr">2019 · o seu</div>
+        <div class="nm">ThinkPad E490</div>
+        <div class="ds">14", tela 16:9, Intel 8ª geração ou Ryzen, ~1,75 kg</div>
+      </div>
+      <div class="step">
+        <div class="yr">2020 · renomeação</div>
+        <div class="nm">ThinkPad E14 Gen 1</div>
+        <div class="ds">mesmo projeto, nome novo: E490 → E14</div>
+      </div>
+      <div class="step now">
+        <div class="yr">2026 · linha atual</div>
+        <div class="nm">ThinkPad E14 Gen 8</div>
+        <div class="ds">Core Ultra 5 325 (Panther Lake), WUXGA 16:10, 64 Wh, Wi-Fi 7, Thunderbolt 4</div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">Na prática, quem quer comprar hoje escolhe entre duas gerações que ainda estão no mercado: a <b>Gen 7</b> (2025, ainda em linha e bem mais barata) e a <b>Gen 8</b> (2026, com o processador novo e NPU).</p>
+  </section>
+
+  <section>
+    <h2>O que muda de fato</h2>
+    <p class="sub">E490 (2019) × E14 Gen 7 × E14 Gen 8</p>
+    <div class="scroll">
+      <table class="tbl">
+        <thead>
+          <tr><th>Item</th><th>E490 · 2019</th><th class="g7">E14 Gen 7 · 2025</th><th>E14 Gen 8 · 2026</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Processador</th><td>Intel 8ª geração (i3‑8145U / i5‑8265U / i7‑8565U) ou AMD Ryzen 2ª geração</td><td class="g7">AMD Ryzen 5 220 — 6 núcleos / 12 threads, até 4,9 GHz</td><td>Intel Core Ultra 5 325 — 8 núcleos, até 4,5 GHz, NPU (Copilot+)</td></tr>
+          <tr><th>Tela</th><td>14" HD (1366×768) TN ou Full HD IPS, 16:9</td><td class="g7">14" WUXGA 1920×1200 IPS, 300 nits, antirreflexo, 16:10</td><td>14" WUXGA 1920×1200 IPS, 400 nits, antirreflexo, 16:10</td></tr>
+          <tr><th>Memória</th><td>DDR4‑2400, 2 slots (típico 8 GB)</td><td class="g7">16 GB DDR5‑5600 (1 slot SODIMM, expansível)</td><td>16 GB DDR5‑5600 (SODIMM)</td></tr>
+          <tr><th>Armazenamento</th><td>SSD SATA 128–512 GB ou HD 500 GB–1 TB</td><td class="g7">SSD 256 GB ou 512 GB NVMe PCIe 4.0</td><td>SSD 512 GB NVMe PCIe 4.0</td></tr>
+          <tr><th>Vídeo</th><td>Intel UHD 620 / Radeon Vega integrada</td><td class="g7">Radeon 740M integrada</td><td>Intel Graphics (Xe3) integrada</td></tr>
+          <tr><th>Portas</th><td>2× USB‑A, 1× USB‑C (sem Thunderbolt), HDMI 1.4b, RJ‑45, microSD</td><td class="g7">2× USB‑A, 2× USB‑C (1× USB4 40 Gbps), HDMI 2.1, RJ‑45</td><td>2× Thunderbolt 4, USB‑A, HDMI, RJ‑45</td></tr>
+          <tr><th>Rede</th><td>Wi‑Fi 5 + Bluetooth 4.2</td><td class="g7">Wi‑Fi 6E + Bluetooth 5.3</td><td>Wi‑Fi 7 + Bluetooth 5.4</td></tr>
+          <tr><th>Bateria</th><td>45 Wh (3 células)</td><td class="g7">48 Wh</td><td>64 Wh</td></tr>
+          <tr><th>Peso</th><td>≈ 1,75 kg</td><td class="g7">≈ 1,41 kg</td><td>≈ 1,35 kg</td></tr>
+          <tr><th>Câmera</th><td>720p com obturador</td><td class="g7">5 MP (Full HD) com obturador</td><td>Full HD + IR (reconhecimento facial) com obturador</td></tr>
+          <tr><th>Sistema</th><td>Windows 10 Pro</td><td class="g7">Windows 11 Home ou Pro (depende da oferta)</td><td>Windows 11 Home</td></tr>
+          <tr><th>Garantia</th><td>1 ano</td><td class="g7">1 ano on‑site (técnico no local)</td><td>1 ano on‑site (técnico no local)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Onde comprar hoje — frete para Recife (CEP 52061‑540)</h2>
+    <p class="sub">Preço à vista no Pix e valor parcelado. Configurações equivalentes, todas com 16 GB de RAM.</p>
+    <div class="offers">
+
+      <div class="offer best">
+        <div class="top">
+          <div>
+            <h3>ThinkPad E14 Gen 7 — Ryzen 5 220 · 16 GB · SSD 256 GB · Win 11 Home</h3>
+            <p class="cfg">Amazon, vendido e entregue pela <b>Loja Oficial Lenovo</b></p>
+          </div>
+          <span class="badge best">melhor preço</span>
+        </div>
+        <div class="price"><span class="pix">R$ 6.505,69</span><span class="lbl">à vista no Pix</span></div>
+        <div class="meta"><span>ou <b>12× R$ 602,48</b> sem juros (R$ 7.228,55)</span><span>Frete <b>grátis</b></span><span>Chega <b>14/01</b></span></div>
+        <a class="go" href="https://www.amazon.com.br/dp/B0H3WPCV4B" target="_blank" rel="noopener">Abrir oferta na Amazon</a>
+      </div>
+
+      <div class="offer">
+        <div class="top">
+          <div>
+            <h3>ThinkPad E14 Gen 7 — Ryzen 5 220 · 16 GB · SSD 256 GB · Win 11 Home</h3>
+            <p class="cfg">Loja Lenovo (site oficial) · part number 21T10012BO</p>
+          </div>
+          <span class="badge warn">poucas unidades</span>
+        </div>
+        <div class="price"><span class="pix">R$ 6.848,99</span><span class="lbl">à vista no Pix</span></div>
+        <div class="meta"><span>ou <b>12× R$ 634,17</b> sem juros (R$ 7.610,04)</span><span>Entrega <b>13 a 15/01</b></span><span>Frete calculado no carrinho</span></div>
+        <a class="go alt" href="https://www.lenovo.com/br/pt/p/laptops/thinkpad/thinkpade/lenovo-thinkpad-e14-gen-7-14-inch-amd-laptop/21t10012bo" target="_blank" rel="noopener">Abrir na Loja Lenovo</a>
+      </div>
+
+      <div class="offer">
+        <div class="top">
+          <div>
+            <h3>ThinkPad E14 Gen 7 — Ryzen 5 220 · 16 GB · SSD 512 GB · Win 11 Home</h3>
+            <p class="cfg">Loja Lenovo (site oficial)</p>
+          </div>
+          <span class="badge">mais espaço</span>
+        </div>
+        <div class="price"><span class="pix">R$ 7.208,99</span><span class="lbl">à vista no Pix</span></div>
+        <div class="meta"><span>ou <b>12× R$ 667,50</b> sem juros (R$ 8.010,00)</span><span>Frete calculado no carrinho</span></div>
+        <a class="go alt" href="https://www.lenovo.com/br/pt/c/laptops/thinkpad/thinkpad-e/" target="_blank" rel="noopener">Ver na Loja Lenovo</a>
+      </div>
+
+      <div class="offer">
+        <div class="top">
+          <div>
+            <h3>ThinkPad E14 Gen 7 — Ryzen 5 220 · 16 GB · SSD 256 GB · <span class="mono">Win 11 Pro</span></h3>
+            <p class="cfg">Amazon — Loja Oficial Lenovo</p>
+          </div>
+          <span class="badge">Windows Pro</span>
+        </div>
+        <div class="price"><span class="pix">R$ 7.253,10</span><span class="lbl">à vista no Pix</span></div>
+        <div class="meta"><span>ou <b>12× R$ 671,62</b> sem juros (R$ 8.059,00)</span><span>Frete <b>grátis</b></span><span>Chega <b>14/01</b></span></div>
+        <a class="go alt" href="https://www.amazon.com.br/dp/B0H3WN1RQH" target="_blank" rel="noopener">Abrir oferta na Amazon</a>
+      </div>
+
+      <div class="offer">
+        <div class="top">
+          <div>
+            <h3>ThinkPad E14 Gen 7 — Ryzen 5 220 · 16 GB · SSD 512 GB · <span class="mono">Win 11 Pro</span></h3>
+            <p class="cfg">Amazon — Loja Oficial Lenovo</p>
+          </div>
+          <span class="badge">equilíbrio</span>
+        </div>
+        <div class="price"><span class="pix">R$ 7.694,10</span><span class="lbl">à vista no Pix</span></div>
+        <div class="meta"><span>ou <b>12× R$ 712,49</b> sem juros (R$ 8.549,00)</span><span>Frete <b>grátis</b></span><span>Chega <b>14/01</b></span></div>
+        <a class="go alt" href="https://www.amazon.com.br/dp/B0HWTTHS1M" target="_blank" rel="noopener">Abrir oferta na Amazon</a>
+      </div>
+
+      <div class="offer">
+        <div class="top">
+          <div>
+            <h3>ThinkPad E14 Gen 7 — Intel Core Ultra 5 226V · 16 GB · SSD 512 GB · Win 11 Home</h3>
+            <p class="cfg">Loja Lenovo (site oficial)</p>
+          </div>
+          <span class="badge">versão Intel</span>
+        </div>
+        <div class="price"><span class="pix">R$ 7.968,99</span><span class="lbl">à vista no Pix</span></div>
+        <div class="meta"><span>Amazon, mesma config: R$ 8.044,69 no Pix</span><span>Frete calculado no carrinho</span></div>
+        <a class="go alt" href="https://www.lenovo.com/br/pt/c/laptops/thinkpad/thinkpad-e/" target="_blank" rel="noopener">Ver na Loja Lenovo</a>
+      </div>
+
+      <div class="offer">
+        <div class="top">
+          <div>
+            <h3>ThinkPad E14 Gen 8 — Intel Core Ultra 5 325 · 16 GB · SSD 512 GB · Win 11 Home</h3>
+            <p class="cfg">Loja Lenovo · a geração atual (a mesma que substitui o seu E490 na prateleira)</p>
+          </div>
+          <span class="badge warn">config de entrada esgotada</span>
+        </div>
+        <div class="price"><span class="pix">a partir de R$ 8.513,99</span><span class="lbl">preço de lista</span></div>
+        <div class="meta"><span>a versão de entrada aparecia a R$ 8.333,99 no Pix e hoje está <b>esgotada</b> no site</span><span>outras configs sob consulta</span></div>
+        <a class="go alt" href="https://www.lenovo.com/br/pt/p/laptops/thinkpad/thinkpade/lenovo-thinkpad-e14-gen-8-14-inch-intel-laptop/21y70018bo" target="_blank" rel="noopener">Ver Gen 8 na Lenovo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="read">
+    <h2>Leitura da cotação</h2>
+    <p><b>O equivalente direto é o ThinkPad E14 Gen 8</b> (Core Ultra 5 325, WUXGA 16:10, 64 Wh, Wi‑Fi 7). Mas a compra racional hoje é a <b>geração anterior, E14 Gen 7</b>: o mesmo chassi, a mesma tela WUXGA, 16 GB DDR5 e SSD NVMe — por <span class="hl">R$ 6.505,69 no Pix</span>, contra R$ 8.513,99 da geração nova.</p>
+    <p><b>Melhor preço:</b> Amazon, loja oficial Lenovo, 16/256 GB, Windows 11 Home — R$ 6.505,69 no Pix (12× R$ 602,48), frete grátis para o Recife e entrega em 14/01.</p>
+    <p><b>Melhor compra para uso profissional:</b> por R$ 748 a mais, a versão 16/512 GB com <b>Windows 11 Pro</b> (R$ 7.694,10) resolve disco e licença de uma vez — a que eu escolheria para trabalho.</p>
+    <p><b>Quando vale a Gen 8:</b> só se a prioridade for longevidade de plataforma (NPU, Wi‑Fi 7, Thunderbolt 4) ou bateria de 64 Wh. Aí é aceitar ~R$ 2 mil a mais e confirmar estoque, porque a configuração de entrada está em falta.</p>
+  </section>
+
+  <footer>
+    <b>Como esta cotação foi levantada</b>
+    <ul>
+      <li>Preços lidos em 30/12/2026 direto nas páginas de produto da Loja Lenovo (lenovo.com/br) e da Loja Oficial Lenovo na Amazon — não em agregadores.</li>
+      <li>Frete e prazo da Amazon conferidos com o CEP 52061‑540 (Recife/PE), já aplicado na sessão.</li>
+      <li>Na Loja Lenovo o frete só é calculado dentro do carrinho; o prazo exibido (13 a 15/01) é o da página.</li>
+      <li>Magazine Luiza e KaBuM têm o modelo, mas bloquearam a leitura automática hoje — os preços deles podem estar abaixo destes e vale conferir na hora.</li>
+      <li>Todos os notebooks comparados são 14" com 16 GB de RAM; a diferença de preço entre linhas é basicamente processador, disco e licença do Windows.</li>
+      <li>Se a tela de 16" interessar, a equivalente é a linha ThinkPad E16 — não cotada aqui.</li>
+    </ul>
+  </footer>
+
+</div>
+</body>
+</html>
